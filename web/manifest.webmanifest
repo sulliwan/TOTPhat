@@ -1,0 +1,17 @@
+{
+  "name": "TOTPhat",
+  "short_name": "TOTPhat",
+  "description": "TOTPhat — a vanilla web app.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0a0f16",
+  "theme_color": "#0a0f16",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

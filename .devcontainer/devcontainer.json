@@ -1,0 +1,10 @@
+{
+	"name": "TOTPhat",
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+	"remoteUser": "vscode",
+	"mounts": [
+		"source=${localEnv:HOME}/.agents/skills,target=/home/vscode/.agents/skills,type=bind"
+	]
+}

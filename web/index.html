@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOTPhat</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0f16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href=".">
+        <img src="icons/icon.svg" alt="" width="28" height="28">
+        <span>TOTPhat</span>
+      </a>
+
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+        </svg>
+        <input id="search" type="search" placeholder="Search by name or tag…" aria-label="Search codes" autocomplete="off">
+      </div>
+
+      <button id="filter-toggle" class="icon-btn filter-toggle" aria-label="Open filters" aria-expanded="false" aria-controls="sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="7" y1="12" x2="17" y2="12"></line>
+          <line x1="10" y1="17" x2="14" y2="17"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="shell">
+      <aside id="sidebar" class="sidebar" aria-label="Filter by tag">
+        <p class="sidebar-title">Tags</p>
+        <nav id="tag-list" class="tag-list"></nav>
+      </aside>
+      <div id="backdrop" class="backdrop" hidden></div>
+
+      <main class="content">
+        <ul id="code-list" class="code-list"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <p>No codes match your search or filter.</p>
+          <button id="clear-filters" type="button">Clear filters</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="edit-backdrop" class="backdrop" hidden></div>
+  <div id="edit-panel" class="edit-panel" role="dialog" aria-modal="true" aria-labelledby="edit-title" inert>
+    <div class="edit-head">
+      <h2 id="edit-title">Edit code</h2>
+      <button id="edit-close" class="icon-btn" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="edit-body">
+      <p class="edit-sub" id="edit-sub"></p>
+      <p class="edit-tbd">The edit form will live here. This screen is still being designed.</p>
+    </div>
+  </div>
+
+  <script src="wasm_exec.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
